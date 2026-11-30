@@ -1,7 +1,7 @@
 # OpenBao replicas get a node-pinned PriorityClass
 
 **Date:** 2026-11-30
-**PR:** _TBD_
+**PR:** https://github.com/Chalupa-Tech/chalupa-tech-local/pull/500
 
 ## What happened
 
