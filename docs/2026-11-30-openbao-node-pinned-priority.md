@@ -43,7 +43,7 @@ StatefulSet controller retries pod creation until it does.
 
 ## Follow-up: other local-path workloads
 
-PR: _TBD_
+PR: https://github.com/Chalupa-Tech/chalupa-tech-local/pull/501
 
 These workloads now also use `node-pinned-stateful`:
 
