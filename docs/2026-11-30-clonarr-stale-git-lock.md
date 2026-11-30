@@ -1,7 +1,7 @@
 # Clear stale TRaSH-Guides git lock in Clonarr's init container
 
 **Date:** 2026-11-30
-**PR:** TBD
+**PR:** [#502](https://github.com/Chalupa-Tech/chalupa-tech-local/pull/502)
 
 ## What
 
