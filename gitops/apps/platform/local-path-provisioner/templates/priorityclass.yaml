@@ -1,0 +1,16 @@
+# Pods whose local-path PV pins them to one node can only ever run there.
+# After a drain/reboot, stateless pods that can go anywhere may fill that
+# node first and leave the pinned pod Pending indefinitely (openbao-0 on
+# talos-worker-1, 2026-11-29 — docs/2026-11-30-openbao-node-pinned-priority.md).
+# This class lets such a pod preempt ordinary (priority 0) pods on its node;
+# the evicted ones reschedule elsewhere.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: node-pinned-stateful
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+value: 100000
+globalDefault: false
+preemptionPolicy: PreemptLowerPriority
+description: "Stateful pods pinned to a node by a local-path PV; may preempt default-priority pods on that node."

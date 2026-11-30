@@ -140,6 +140,10 @@ openbao:
       enabled: true
       size: 1Gi
       storageClass: local-path
+    # local-path pins each replica to one node; let it preempt default-priority
+    # pods there instead of staying Pending (class defined in the
+    # local-path-provisioner wrapper chart).
+    priorityClassName: node-pinned-stateful
     ui:
       enabled: true
     resources:

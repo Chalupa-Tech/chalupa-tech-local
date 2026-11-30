@@ -96,6 +96,9 @@ if vols.get("kms-init", {}).get("configMap", {}).get("name") != "openbao-kms-ini
 if vols["kms-init"]["configMap"].get("defaultMode") != 0o555:
     fail("kms-init ConfigMap volume must be executable (defaultMode 0555)")
 
+if spec.get("priorityClassName") != "node-pinned-stateful":
+    fail("StatefulSet must use priorityClassName node-pinned-stateful (local-path pins each replica to one node)")
+
 mounts = {m["mountPath"]: m for m in server["volumeMounts"]}
 if "/openbao/kms" not in mounts:
     fail("server must mount /openbao/kms")
