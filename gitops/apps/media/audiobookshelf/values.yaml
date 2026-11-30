@@ -1,5 +1,8 @@
 app-template:
   defaultPodOptions:
+    # local-path pins this pod to one node; let it preempt default-priority pods
+    # there instead of staying Pending (docs/2026-11-30-openbao-node-pinned-priority.md).
+    priorityClassName: node-pinned-stateful
     securityContext:
       # ABS image runs as a fixed UID 1000 — PUID/PGID env vars are not
       # honored (upstream issue #3527). fsGroup must match so the NFS
