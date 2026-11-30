@@ -41,9 +41,22 @@ The class lives in the local-path-provisioner chart because that chart is what
 creates the pinning. If the openbao app syncs before the class exists, the
 StatefulSet controller retries pod creation until it does.
 
-## Follow-ups
+## Follow-up: other local-path workloads
 
-Other `local-path` stateful workloads can hit the same failure: arrs-pg (CNPG),
-grafana, audiobookshelf, readmebook, vmsingle, and victoria-logs. Each can opt
-in by setting its `priorityClassName`. Keep the class to node-pinned stateful
-pods only. If everything gets it, it stops working.
+PR: https://github.com/Chalupa-Tech/chalupa-tech-local/pull/501
+
+These workloads now also use `node-pinned-stateful`:
+
+| App | Where it's set |
+|---|---|
+| arrs-pg (CNPG, 3 instances) | `Cluster.spec.priorityClassName` |
+| vmsingle | `VMSingle.spec.priorityClassName` |
+| victoria-logs | `victoria-logs-single.server.priorityClassName` |
+| grafana | `grafana.priorityClassName` |
+| audiobookshelf, readmebook | `app-template.defaultPodOptions.priorityClassName` |
+
+That covers every workload with a `local-path` PVC as of 2026-11-30. The
+`volsync-src-*-cache` PVCs are not on this list because VolSync creates them
+for its movers. Any new `local-path` workload should set the class too.
+Default-priority pods have to stay common for preemption to have anything to
+evict.
