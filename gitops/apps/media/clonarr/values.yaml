@@ -46,6 +46,14 @@ app-template:
                   https://github.com/TRaSH-Guides/Guides.git "$REPO"
               fi
               cd "$REPO"
+              # A pod killed mid-`git pull` (Recreate rollout, node drain)
+              # leaves .git/index.lock on NFS, and every later boot fails
+              # with "index.lock: File exists". Safe to clear here: Recreate
+              # + init phase means no other git process can hold the repo.
+              if [ -e .git/index.lock ]; then
+                echo "Removing stale .git/index.lock"
+                rm -f .git/index.lock
+              fi
               git sparse-checkout set --no-cone \
                 docs/json/ docs/updates.txt includes/cf-descriptions/
               echo "Materialized docs/json contents:"
