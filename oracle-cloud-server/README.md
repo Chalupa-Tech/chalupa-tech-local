@@ -69,20 +69,20 @@ Crossplay is **off** — Steam only.
 
 | Mod | Version | Source |
 |---|---|---|
-| `denikson-BepInExPack_Valheim` | 5.4.2351 | Thunderstore |
+| `denikson-BepInExPack_Valheim` | 5.4.2360 | Thunderstore |
 | `Azumatt-AzuCraftyBoxes` | 1.8.28 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/AzuCraftyBoxes) |
-| `Azumatt-AAA_Crafting` | 2.1.11 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/AAA_Crafting) |
+| `Azumatt-AAA_Crafting` | 2.1.12 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/AAA_Crafting) |
 | `Azumatt-AzuClock` | 1.1.1 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/AzuClock) |
-| `Azumatt-Unshamed` | 1.0.8 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/Unshamed) |
+| `Azumatt-Unshamed` | 1.0.9 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/Unshamed) |
 | `Azumatt-Recycle_N_Reclaim` | 1.4.5 | [Hexium](https://valheim.hexium.gg/mods/Azumatt/Recycle_N_Reclaim) |
 
 Azumatt's current builds are published on [Hexium](https://valheim.hexium.gg/); Thunderstore only gets intermittent mirrors and lags by several releases, so **take these from Hexium, not Thunderstore** — install them manually into your BepInEx `plugins` folder. Versions must match the server's pins exactly.
 
-Server-side only, nothing to install on clients: the `ArgusMagnus-ServersideQoL` family (core 2.3.3 + `_AutoStore` 2.1.0, `_AutoProcess` 2.3.0, `_ContainerSigns` 2.3.3, `_MultiplayerTweaks` 2.1.0, `_TameAssist` 2.1.0, with the `ValheimModding-YamlDotNet` 16.3.1 library) — it takes ownership of world objects on the server, so it works for every player. `ServersideQoL_AutoStore` replaced `Azumatt-AzuAutoStore` (remove AzuAutoStore from clients that had it). `_TameAssist` (with `FeedFromContainers`, range 2m) replaced our own `_AutoFeed` module, which was built against core 2.0.6 and does not load against 2.3.x — upstream core 2.1.0 added native support for the same feature. TameAssist's other features (`TeleportFollowers`, `TakeIntoDungeons`) are pinned off so the swap changes nothing but the feeding.
+Server-side only, nothing to install on clients: the `ArgusMagnus-ServersideQoL` family (core 2.6.2 + `_AutoStore` 2.5.1, `_AutoProcess` 2.3.0, `_ContainerSigns` 2.4.4, `_MultiplayerTweaks` 2.6.1, `_TameAssist` 2.1.0, with the `ValheimModding-YamlDotNet` 16.3.1 library) — it takes ownership of world objects on the server, so it works for every player. `ServersideQoL_AutoStore` replaced `Azumatt-AzuAutoStore` (remove AzuAutoStore from clients that had it). `_TameAssist` (with `FeedFromContainers`, range 2m) replaced our own `_AutoFeed` module, which was built against core 2.0.6 and does not load against 2.3.x — upstream core 2.1.0 added native support for the same feature. TameAssist's other features (`TeleportFollowers`, `TakeIntoDungeons`) are pinned off so the swap changes nothing but the feeding.
 
-Also install `ValheimModding-Jotunn` 2.30.2 and `Digitalroot-Eternal_Fire` 1.1.8 (both current on [Thunderstore](https://thunderstore.io/c/valheim/p/Digitalroot/Eternal_Fire/)) on clients: Valheim simulates a fireplace on the nearest player's client (zone owner), so Eternal Fire only takes effect for fires near players whose client has it — the server copy enforces config sync and covers player-less zones. Clients without it can still join; their nearby fires just consume fuel normally. Optional client-side extra that needs nothing on the server: [MassFarming v1.13](https://github.com/Xeio/MassFarming/releases/download/v1.13/MassFarming.zip) (hotkey mass harvest/plant).
+Also install `ValheimModding-Jotunn` 2.30.3 and `Digitalroot-Eternal_Fire` 1.1.10 (both current on [Thunderstore](https://thunderstore.io/c/valheim/p/Digitalroot/Eternal_Fire/)) on clients: Valheim simulates a fireplace on the nearest player's client (zone owner), so Eternal Fire only takes effect for fires near players whose client has it — the server copy enforces config sync and covers player-less zones. Clients without it can still join; their nearby fires just consume fuel normally. Optional client-side extra that needs nothing on the server: [MassFarming v1.14](https://github.com/Xeio/MassFarming/releases/download/v1.14/MassFarming.zip) (hotkey mass harvest/plant).
 
-Admins only: `JereKuusela-Server_devcommands` 1.115.0 ([Thunderstore](https://thunderstore.io/c/valheim/p/JereKuusela/Server_devcommands/)) re-enables `devcommands` on a dedicated server. The server copy is what gates the commands on `adminlist.txt`, but the typing happens client side, so an admin who wants to use them installs the same version locally. Everyone else needs nothing and joins unaffected.
+Admins only: `JereKuusela-Server_devcommands` 1.119.0 ([Thunderstore](https://thunderstore.io/c/valheim/p/JereKuusela/Server_devcommands/)) re-enables `devcommands` on a dedicated server. The server copy is what gates the commands on `adminlist.txt`, but the typing happens client side, so an admin who wants to use them installs the same version locally. Everyone else needs nothing and joins unaffected.
 
 ## Operations
 
