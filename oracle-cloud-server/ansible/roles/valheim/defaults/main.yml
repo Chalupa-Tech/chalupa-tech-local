@@ -21,7 +21,7 @@ depotdownloader_url: "https://github.com/SteamRE/DepotDownloader/releases/downlo
 box64_list_url: "https://ryanfortner.github.io/box64-debs/box64.list"
 box64_key_url: "https://ryanfortner.github.io/box64-debs/KEY.gpg"
 
-bepinex_version: "5.4.2351"
+bepinex_version: "5.4.2360"
 bepinex_url: "https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/{{ bepinex_version }}/"
 
 # Mods without `url` download from Thunderstore by team/name/version.
@@ -37,16 +37,16 @@ valheim_mods:
     url: "https://cdn.hexium.gg/upload/48/1.8.28.zip"
   - name: AAA_Crafting
     team: Azumatt
-    version: "2.1.11"
-    url: "https://cdn.hexium.gg/upload/218/2.1.11.zip"
+    version: "2.1.12"
+    url: "https://cdn.hexium.gg/upload/218/2.1.12.zip"
   - name: AzuClock
     team: Azumatt
     version: "1.1.1"
     url: "https://cdn.hexium.gg/upload/248/1.1.1.zip"
   - name: Unshamed
     team: Azumatt
-    version: "1.0.8"
-    url: "https://cdn.hexium.gg/upload/850/1.0.8.zip"
+    version: "1.0.9"
+    url: "https://cdn.hexium.gg/upload/850/1.0.9.zip"
   - name: Recycle_N_Reclaim
     team: Azumatt
     version: "1.4.5"
@@ -55,17 +55,17 @@ valheim_mods:
   # library Eternal_Fire depends on.
   - name: Jotunn
     team: ValheimModding
-    version: "2.30.2"
+    version: "2.30.3"
   - name: Eternal_Fire
     team: Digitalroot
-    version: "1.1.8"
+    version: "1.1.10"
   # Enables `devcommands` (and the admin utility commands) for players in
   # adminlist.txt. Server side install gates the commands on the admin list
   # and runs world-affecting ones authoritatively; admins also install it
   # client side to type them. Non-admin clients need nothing.
   - name: Server_devcommands
     team: JereKuusela
-    version: "1.115.0"
+    version: "1.119.0"
   # ServersideQoL family (ArgusMagnus): pure server-side modules — the mod
   # takes ownership of world objects on the server, so clients need nothing.
   # Core requires the YamlDotNet library package.
@@ -74,19 +74,19 @@ valheim_mods:
     version: "16.3.1"
   - name: ServersideQoL
     team: ArgusMagnus
-    version: "2.3.3"
+    version: "2.6.2"
   - name: ServersideQoL_AutoStore
     team: ArgusMagnus
-    version: "2.1.0"
+    version: "2.5.1"
   - name: ServersideQoL_AutoProcess
     team: ArgusMagnus
     version: "2.3.0"
   - name: ServersideQoL_ContainerSigns
     team: ArgusMagnus
-    version: "2.3.3"
+    version: "2.4.4"
   - name: ServersideQoL_MultiplayerTweaks
     team: ArgusMagnus
-    version: "2.1.0"
+    version: "2.6.1"
   # Feeds tamed animals from nearby chests. Replaces our own
   # ServersideQoL_AutoFeed module, which was built against core 2.0.6 and
   # will not load against 2.3.x; upstream core 2.1.0 added native support
