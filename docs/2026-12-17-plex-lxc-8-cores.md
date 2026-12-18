@@ -3,7 +3,7 @@
 **Date:** 2026-12-17
 
 **PR:** https://github.com/Chalupa-Tech/chalupa-tech-local/pull/505
-(fix: PR_FIX)
+(fix: https://github.com/Chalupa-Tech/chalupa-tech-local/pull/506)
 
 ## What
 
