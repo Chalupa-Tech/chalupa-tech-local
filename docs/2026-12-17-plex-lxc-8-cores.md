@@ -43,7 +43,7 @@ deploy does not restart the container and the task has no `notify`.
 
 ## Follow-up fix
 
-The first version of the task's `when` passed `'\\1'` to `regex_search` from a
+The first version of the task's `when` passed `'\1'` to `regex_search` from a
 folded YAML scalar; ansible-core 2.22 rejects that with
 `regex_search failed: Unknown argument`, so the first deploy failed at this
 task before changing anything. The condition now matches the whole
