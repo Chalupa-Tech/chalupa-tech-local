@@ -108,6 +108,17 @@
   register: plex_lxc_config_output
   changed_when: false
 
+# `--cores` on `pct create` only applies to a new container, so an
+# existing one keeps whatever it was created with (it ran on 4 while
+# the default said 6). Proxmox applies a cores change to a running
+# LXC live through its cgroup, so no restart is needed.
+- name: Ensure CPU core count matches configured value
+  ansible.builtin.command: pct set {{ plex_lxc_vmid }} --cores {{ plex_lxc_cores }}
+  when: >-
+    (plex_lxc_config_output.stdout | regex_search('(?m)^cores: (\d+)$', '\1') | default([''], true) | first)
+    != (plex_lxc_cores | string)
+  changed_when: true
+
 - name: Resize rootfs if smaller than configured size
   ansible.builtin.command: >
     pct resize {{ plex_lxc_vmid }} rootfs {{ plex_lxc_disk | regex_replace('.*:', '') }}G
