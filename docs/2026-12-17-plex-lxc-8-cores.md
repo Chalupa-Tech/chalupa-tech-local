@@ -3,6 +3,7 @@
 **Date:** 2026-12-17
 
 **PR:** https://github.com/Chalupa-Tech/chalupa-tech-local/pull/505
+(fix: PR_FIX)
 
 ## What
 
@@ -39,6 +40,17 @@ now total 30 (TrueNAS 4, control planes 3×2, workers 3×4, Plex 8).
 
 Proxmox applies a `cores` change to a running LXC through its cgroup, so the
 deploy does not restart the container and the task has no `notify`.
+
+## Follow-up fix
+
+The first version of the task's `when` passed `'\\1'` to `regex_search` from a
+folded YAML scalar; ansible-core 2.22 rejects that with
+`regex_search failed: Unknown argument`, so the first deploy failed at this
+task before changing anything. The condition now matches the whole
+`cores: N` line and compares it to `'cores: ' ~ plex_lxc_cores`, with no
+group argument. The PR dry run only covers `site.yml`, so this role is first
+exercised by the deploy; the expression was tested as a real `when:` under
+ansible-core 2.22.1.
 
 ## Still open
 

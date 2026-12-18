@@ -115,8 +115,8 @@
 - name: Ensure CPU core count matches configured value
   ansible.builtin.command: pct set {{ plex_lxc_vmid }} --cores {{ plex_lxc_cores }}
   when: >-
-    (plex_lxc_config_output.stdout | regex_search('(?m)^cores: (\d+)$', '\1') | default([''], true) | first)
-    != (plex_lxc_cores | string)
+    (plex_lxc_config_output.stdout | regex_search('(?m)^cores: \d+$') | default('', true))
+    != ('cores: ' ~ plex_lxc_cores)
   changed_when: true
 
 - name: Resize rootfs if smaller than configured size
