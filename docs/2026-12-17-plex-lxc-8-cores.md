@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 
-**PR:** PR_LINK
+**PR:** https://github.com/Chalupa-Tech/chalupa-tech-local/pull/505
 
 ## What
 
